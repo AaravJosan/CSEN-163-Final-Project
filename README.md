@@ -57,5 +57,5 @@ Cellar staff use the same app to add items, set expiry dates and discounts, and 
 ## Tech
 
 - React, HTML, CSS, JavaScript for the interface
-- Fake backend: sample inventory in JSON, orders and points balances in the browser (localStorage), all behind one API module so it can be swapped for Firebase or Supabase later
+- Supabase for backend services and database management, including product inventory, orders, and user dining point balances
 - Figma for wireframes and prototypes
