@@ -7,7 +7,7 @@ import ItemCard from "../components/ItemCard.jsx";
 import Stepper from "../components/Stepper.jsx";
 import Tag from "../components/Tag.jsx";
 import { formatPrice, useCart } from "../context/CartContext.jsx";
-import { formatBestBy, isExpired } from "../utils/format.js";
+import { formatBestBy, isExpired, isExpiryTag } from "../utils/format.js";
 import "./ProductDetails.css";
 
 export default function ProductDetails() {
@@ -38,6 +38,7 @@ export default function ProductDetails() {
   const inCart = cartItems.find((item) => item.productId === product.id)?.quantity ?? 0;
   const available = Math.max(product.stock - inCart, 0);
   const expired = isExpired(product.bestBy);
+  const hasExpiryTag = isExpiryTag(product.tag.label);
   const canAdd = !expired && available > 0;
   const savings =
     product.originalPrice && product.originalPrice > 0
@@ -65,7 +66,9 @@ export default function ProductDetails() {
           ← Back to deals
         </Link>
         <span>
-          · Deals / {product.category} / {product.name}
+          · <Link to="/deals">Deals</Link> /{" "}
+          <Link to={`/deals?cat=${encodeURIComponent(product.category)}`}>{product.category}</Link> /{" "}
+          <span aria-current="page">{product.name}</span>
         </span>
       </nav>
 
@@ -74,7 +77,7 @@ export default function ProductDetails() {
 
         <div className="product-info">
           <div className="tag-row">
-            <Tag tone={product.tag.tone}>{product.tag.label}</Tag>
+            {!hasExpiryTag && <Tag tone={product.tag.tone}>{product.tag.label}</Tag>}
             <Tag tone="neutral">
               {product.stock === 0 ? "Sold out" : `Only ${product.stock} left`}
             </Tag>
@@ -99,15 +102,23 @@ export default function ProductDetails() {
 
           <p className="product-description">{product.description}</p>
 
-          {product.allergens.length > 0 && (
-            <div className="tag-row" aria-label="Allergens">
-              {product.allergens.map((allergen) => (
-                <Tag tone="neutral" key={allergen}>
-                  Contains {allergen}
-                </Tag>
-              ))}
-            </div>
-          )}
+          <div className="product-allergens">
+            <p className="product-allergens-title">Allergens</p>
+            {product.allergens.length > 0 ? (
+              <div className="tag-row">
+                {product.allergens.map((allergen) => (
+                  <Tag tone="neutral" key={allergen}>
+                    Contains {allergen}
+                  </Tag>
+                ))}
+              </div>
+            ) : (
+              <p className="product-allergens-none">No common allergens</p>
+            )}
+            <p className="product-allergens-note">
+              Severe allergy? Ask Cellar staff before eating. Items are made in a shared kitchen.
+            </p>
+          </div>
 
           <div className="product-actions">
             <Stepper
@@ -150,7 +161,10 @@ export default function ProductDetails() {
             <img src={pinIcon} alt="" width="22" height="22" />
             <div>
               <p className="pickup-note-title">Pickup at the Cellar counter</p>
-              <p className="pickup-note-text">Benson Center · show your order code</p>
+              <p className="pickup-note-text">
+                Benson Center · show your order code ·{" "}
+                <Link className="text-link" to="/help">How pickup works</Link>
+              </p>
             </div>
           </div>
         </div>
