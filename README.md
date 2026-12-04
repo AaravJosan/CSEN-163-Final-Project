@@ -83,3 +83,4 @@ The GitHub Actions workflow deploys the site to GitHub Pages when changes are pu
 - Vite
 - Supabase Auth, Postgres, Realtime, and database functions
 - React Router
+- Figma for wireframes and prototypes
