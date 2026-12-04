@@ -138,6 +138,16 @@ export default function BrowseDeals() {
             </div>
           </section>
 
+          <section className="sustainability-callout" aria-labelledby="sustainability-title">
+            <div className="sustainability-copy">
+              <h2 id="sustainability-title">Good food, less waste</h2>
+              <p>
+                Finding discounted food here gives edible items a better chance of being
+                enjoyed instead of going to waste on campus.
+              </p>
+            </div>
+          </section>
+
           {expiringToday.length > 0 && (
             <section className="browse-section" aria-labelledby="expiring-title">
               <div className="section-heading">

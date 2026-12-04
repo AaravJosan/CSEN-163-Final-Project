@@ -67,6 +67,35 @@
   border-radius: 20px;
 }
 
+.sustainability-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--green-soft);
+  border-radius: 16px;
+  background: var(--green-soft);
+}
+
+.sustainability-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.sustainability-copy h2 {
+  margin-bottom: 6px;
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sustainability-copy p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .browse-controls {
   display: flex;
   flex-wrap: wrap;
