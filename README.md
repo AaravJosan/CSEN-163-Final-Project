@@ -1,61 +1,86 @@
 # Cellar Deals
 
-A web app for SCU students to find and reserve discounted food from the Cellar before it expires. The goal is less waste from unsold food and cheaper meals for students. CSEN-163 final project.
-
-**Status:** initial frontend structure and page navigation are set up.
+Cellar Deals helps SCU students find and reserve discounted food from the Cellar before its
+best-by time. The project aims to make affordable food easier to find and help edible food
+avoid going unsold.
 
 ## Run locally
+
+Requirements: Node.js and npm.
 
 ```sh
 npm install
 npm run dev
 ```
 
-The app uses React Router for the placeholder pages. Shared UI components are in
-`src/components`, page components are in `src/pages`, and the `data`, `styles`,
-and `services` folders are ready for future work.
+Vite prints the local URL when the development server starts.
 
-## How it works
+The app is configured to use the project Supabase instance by default. To use a different
+Supabase project, copy `.env.example` to `.env.local` and set:
 
-1. Log in with SSO.
-2. Browse the homepage: search, filter by type or cost, sort by name or cost. Near-expiry deals are called out.
-3. Open an item, add it to the cart.
-4. Buy now with dining points. If the balance is too low, add funds and retry.
-5. Show the order code at the Cellar counter to pick it up.
+```env
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
+```
 
-Cellar staff use the same app to add items, set expiry dates and discounts, and move orders from preparing to ready to picked up.
+Use only a Supabase publishable key in this browser app. Never put a secret key in
+`VITE_*` variables or client-side code.
 
-## Screens
+## Supabase setup
 
-| Screen | Purpose |
-| --- | --- |
-| Login | SSO sign-in |
-| Homepage | Search, filters, item grid, expiring-soon deals |
-| Product page | Image, price, description, add to cart |
-| Cart | Items, quantities, total in points, Buy now |
-| Order confirmation | Order code, pickup window, countdown |
-| My orders | Live order status, cancel, buy again |
-| Profile | Student details, points balance |
-| Staff: Inventory | Stock and expiry for every item, near-expiry flagged |
-| Staff: Item editor | Price, stock, expiry, discount (percent off, free, BOGO) |
-| Staff: Incoming orders | Orders by pickup time, status updates, lookup by code |
+The database schema and demo inventory are defined in
+[`supabase/migrations/20261116000000_cellar_deals.sql`](./supabase/migrations/20261116000000_cellar_deals.sql).
+For a new Supabase project, run this SQL file once in the Supabase SQL Editor. It creates
+the product, profile, and order tables, access policies, database functions, and sample
+products.
 
-## Order rules
+Sign-in uses Google OAuth through Supabase Auth and is restricted to `@scu.edu` accounts.
+For a separate Supabase project, configure the Google provider and allow the app's local
+and deployed sign-in callback URLs in Supabase Auth settings. Staff permissions are
+controlled by the `is_staff` field in `profiles`.
 
-- Stock is held when the student taps Buy now; checkout blocks items that sold out or expired.
-- Orders can be cancelled until they're Ready; points and stock are returned.
-- Orders not picked up by the end of the pickup window go back on sale and the points are refunded.
+## What the app includes
 
-## Features
+- Browse current deals, search products, filter by category or price, and sort by best-by
+  time, price, or name.
+- View product descriptions, prices, best-by times, stock, and allergen information.
+- Reserve items using dining points and select a pickup window that fits the items'
+  best-by times.
+- View order status, cancel eligible orders, and buy available items again.
+- Manage dining points and account details.
+- Staff tools for inventory management, product editing, and incoming-order updates.
+- Help and FAQ content at `/help`.
+- A future-technology page at `/future-tech` describing AI-based demand forecasting as a
+  research idea, not a feature currently implemented.
 
-**MVP:** near-expiry discounts, stock shown per item, pickup orders, add funds, expiry tracking for staff.
+The deals homepage also explains how reserving discounted food can help reduce campus
+food waste.
 
-**Next:** BOGO and end-of-quarter deals, buy again, live inventory, pickup countdowns, live order status, personalized alerts.
+## Data and behavior
 
-**Research (emerging technology):** AI demand prediction from past sales to forecast surplus food, and IoT sensors that count items on the shelf.
+Products, profiles, dining-point balances, and orders are stored in Supabase. Checkout,
+refunds, stock changes, and order status changes are handled by database functions. Row
+Level Security policies control which records students and staff can access. Product and
+order updates are refreshed in the app in real time.
 
-## Tech
+The shopping cart is stored in the browser's `localStorage` for the signed-in account.
+Dining points are an in-app project balance; the app does not process external payments.
 
-- React, HTML, CSS, JavaScript for the interface
-- Supabase for backend services and database management, including product inventory, orders, and user dining point balances
+## Development commands
+
+```sh
+npm run dev      # start the local Vite server
+npm run build    # create a production build in dist/
+npm run preview  # preview the production build locally
+```
+
+The GitHub Actions workflow deploys the site to GitHub Pages when changes are pushed to
+`main` (and can also be started manually).
+
+## Technology
+
+- React, JavaScript, and CSS
+- Vite
+- Supabase Auth, Postgres, Realtime, and database functions
+- React Router
 - Figma for wireframes and prototypes
