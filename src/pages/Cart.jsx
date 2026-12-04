@@ -6,7 +6,7 @@ import FoodTile from "../components/FoodTile.jsx";
 import Stepper from "../components/Stepper.jsx";
 import Tag from "../components/Tag.jsx";
 import { formatPrice, useCart } from "../context/CartContext.jsx";
-import { formatTime } from "../utils/format.js";
+import { formatBestBy, formatTime, isExpiryTag } from "../utils/format.js";
 import { getPickupWindows } from "../utils/pickup.js";
 import "./Cart.css";
 
@@ -127,8 +127,14 @@ export default function Cart() {
                     <Link to={`/products/${productId}`}>{product.name}</Link>
                   </h2>
                   <div className="cart-row-meta">
-                    <Tag tone={product.tag.tone}>{product.tag.label}</Tag>
-                    <span>Pick up by {formatTime(product.bestBy)}</span>
+                    <Tag tone={product.tag.tone}>
+                      {isExpiryTag(product.tag.label)
+                        ? formatBestBy(product.bestBy)
+                        : product.tag.label}
+                    </Tag>
+                    {!isExpiryTag(product.tag.label) && (
+                      <span>Pick up by {formatTime(product.bestBy)}</span>
+                    )}
                   </div>
                   <button
                     type="button"

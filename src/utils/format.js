@@ -47,6 +47,10 @@ export function formatBestBy(bestBy) {
   return `Best by ${formatRelativeDay(bestBy)}, ${formatTime(bestBy)}`;
 }
 
+export function isExpiryTag(label) {
+  return /^expires?\b/i.test(label.trim());
+}
+
 export function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

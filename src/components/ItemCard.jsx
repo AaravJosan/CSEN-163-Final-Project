@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import plusIcon from "../assets/icons/plus-white.svg";
 import { formatPrice, useCart } from "../context/CartContext.jsx";
 import { saveBrowseScrollPosition } from "../utils/browseScroll.js";
+import { formatBestBy, isExpiryTag } from "../utils/format.js";
 import FoodTile from "./FoodTile.jsx";
 import Tag from "./Tag.jsx";
 import "./ItemCard.css";
@@ -14,6 +15,9 @@ export default function ItemCard({ product }) {
   const inCart = cartItems.find((item) => item.productId === product.id)?.quantity ?? 0;
   const soldOut = product.stock === 0;
   const allInCart = !soldOut && inCart >= product.stock;
+  const tagLabel = isExpiryTag(product.tag.label)
+    ? formatBestBy(product.bestBy)
+    : product.tag.label;
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -37,7 +41,7 @@ export default function ItemCard({ product }) {
       <div className="item-card-body">
         <div className="item-card-row">
           <Tag tone={soldOut ? "neutral" : product.tag.tone}>
-            {soldOut ? "Sold out" : product.tag.label}
+            {soldOut ? "Sold out" : tagLabel}
           </Tag>
           {!soldOut && (
             <span className="item-card-stock">

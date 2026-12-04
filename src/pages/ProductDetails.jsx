@@ -7,7 +7,7 @@ import ItemCard from "../components/ItemCard.jsx";
 import Stepper from "../components/Stepper.jsx";
 import Tag from "../components/Tag.jsx";
 import { formatPrice, useCart } from "../context/CartContext.jsx";
-import { formatBestBy, isExpired } from "../utils/format.js";
+import { formatBestBy, isExpired, isExpiryTag } from "../utils/format.js";
 import "./ProductDetails.css";
 
 export default function ProductDetails() {
@@ -38,6 +38,7 @@ export default function ProductDetails() {
   const inCart = cartItems.find((item) => item.productId === product.id)?.quantity ?? 0;
   const available = Math.max(product.stock - inCart, 0);
   const expired = isExpired(product.bestBy);
+  const hasExpiryTag = isExpiryTag(product.tag.label);
   const canAdd = !expired && available > 0;
   const savings =
     product.originalPrice && product.originalPrice > 0
@@ -76,7 +77,7 @@ export default function ProductDetails() {
 
         <div className="product-info">
           <div className="tag-row">
-            <Tag tone={product.tag.tone}>{product.tag.label}</Tag>
+            {!hasExpiryTag && <Tag tone={product.tag.tone}>{product.tag.label}</Tag>}
             <Tag tone="neutral">
               {product.stock === 0 ? "Sold out" : `Only ${product.stock} left`}
             </Tag>
