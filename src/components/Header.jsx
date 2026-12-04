@@ -84,6 +84,14 @@ export default function Header() {
           Orders
           {activeOrders > 0 && <span className="header-link-badge">{activeOrders}</span>}
         </Link>
+        <NavLink
+          to="/help"
+          className={({ isActive }) =>
+            `header-link${isActive ? " header-link--active" : ""}`
+          }
+        >
+          Help & FAQ
+        </NavLink>
 
         <Link className="points-pill" to="/profile" aria-label={`Dining points: ${formatPrice(balance)}`}>
           <span className="points-pill-label">Points</span>

@@ -121,3 +121,25 @@
   color: var(--muted);
   line-height: 1.5;
 }
+
+.help-faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.help-faq {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.help-faq summary {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-faq p {
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}

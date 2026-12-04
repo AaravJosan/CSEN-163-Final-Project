@@ -44,7 +44,7 @@ const SECTIONS = [
 export default function Help() {
   return (
     <div className="profile-page">
-      <h1 className="page-title">How Cellar Deals works</h1>
+      <h1 className="page-title">Help & FAQs</h1>
       {SECTIONS.map((section) => (
         <section className="panel help-section" key={section.title}>
           <h2>{section.title}</h2>
@@ -55,6 +55,53 @@ export default function Help() {
           </ul>
         </section>
       ))}
+      <section className="panel help-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div className="help-faq-list">
+          <details className="help-faq">
+            <summary>How do I place an order?</summary>
+            <p>
+              Add items to your cart, choose an available pickup window, then select Buy now.
+              Your dining points are charged when the order is placed.
+            </p>
+          </details>
+          <details className="help-faq">
+            <summary>Why can’t I choose some pickup windows?</summary>
+            <p>
+              Orders need to be picked up before every item’s best-by time. The cart disables
+              pickup windows that are too late.
+            </p>
+          </details>
+          <details className="help-faq">
+            <summary>Can I cancel my order?</summary>
+            <p>
+              You can cancel an order while it is Preparing from My orders. Your dining points
+              will be refunded. If it is already Ready, ask Cellar staff for help.
+            </p>
+          </details>
+          <details className="help-faq">
+            <summary>What happens if I miss my pickup window?</summary>
+            <p>
+              The order is marked unclaimed, the items go back on sale, and your dining points
+              are refunded.
+            </p>
+          </details>
+          <details className="help-faq">
+            <summary>Where do I pick up my order?</summary>
+            <p>
+              Pick it up at the Cellar counter in Benson Center during your selected pickup
+              window. Show your order code from My orders.
+            </p>
+          </details>
+          <details className="help-faq">
+            <summary>What if I have a food allergy?</summary>
+            <p>
+              Common allergens are listed on each item, but food is prepared in a shared
+              kitchen. Ask Cellar staff before ordering if you have a severe allergy.
+            </p>
+          </details>
+        </div>
+      </section>
       <Link className="button button--primary" to="/deals" style={{ alignSelf: "flex-start" }}>
         Browse deals
       </Link>
