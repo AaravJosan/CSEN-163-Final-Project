@@ -92,6 +92,14 @@ export default function Header() {
         >
           Help & FAQ
         </NavLink>
+        <NavLink
+          to="/future-tech"
+          className={({ isActive }) =>
+            `header-link${isActive ? " header-link--active" : ""}`
+          }
+        >
+          Future Tech
+        </NavLink>
 
         <Link className="points-pill" to="/profile" aria-label={`Dining points: ${formatPrice(balance)}`}>
           <span className="points-pill-label">Points</span>

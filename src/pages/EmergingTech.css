@@ -1,0 +1,72 @@
+.emerging-tech-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 860px;
+}
+
+.emerging-tech-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emerging-tech-eyebrow {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.emerging-tech-intro {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.emerging-tech-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 28px;
+}
+
+.emerging-tech-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.emerging-tech-section p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.emerging-tech-example {
+  border-left: 4px solid var(--green);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  color: var(--green);
+  background: var(--green-soft);
+  line-height: 1.6;
+}
+
+.emerging-tech-references {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.emerging-tech-references a {
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+
+.emerging-tech-back {
+  align-self: flex-start;
+}
